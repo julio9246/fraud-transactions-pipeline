@@ -1,0 +1,34 @@
+# `docker compose up` sobe um único container Airflow (modo "standalone":
+# webserver + scheduler + triggerer no mesmo processo, com banco de
+# metadados SQLite). Suficiente para rodar e demonstrar a pipeline
+# completa; não é a topologia recomendada para produção (ver README,
+# seção "Produção vs. este exercício").
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fraud-pipeline-airflow:latest
+    container_name: fraud_pipeline_airflow
+    ports:
+      - "8080:8080"
+    environment:
+      - PIPELINE_SRC_PATH=/opt/airflow/src
+      - PIPELINE_DATA_ROOT=/opt/airflow/data
+      - PIPELINE_REPORTS_ROOT=/opt/airflow/reports
+      - PIPELINE_INPUT_CSV=/opt/airflow/data/input/df_fraud_credit.csv
+      - PIPELINE_MIN_CONFORMITY_PCT=85
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    volumes:
+      # Código: bind mount pra permitir editar sem precisar rebuildar a
+      # imagem durante o desenvolvimento/demo.
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      # Dados e relatórios: persistem no host, fora do container.
+      - ./data:/opt/airflow/data
+      - ./reports:/opt/airflow/reports
+      - airflow_home:/opt/airflow
+    command: standalone
+
+volumes:
+  airflow_home:

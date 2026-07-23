@@ -1,0 +1,14 @@
+.venv/
+.venv-airflow/
+.airflow_home/
+.airflow_test_data/
+.airflow_test_reports/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+data/bronze/*
+data/silver/*
+data/gold/*
+data/quarantine/*
+reports/data_quality/*

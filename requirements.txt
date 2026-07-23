@@ -1,0 +1,4 @@
+pyspark==3.5.1
+great_expectations==0.18.19
+pandas==2.2.2
+pytest==8.2.0
